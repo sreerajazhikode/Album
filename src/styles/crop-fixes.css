@@ -1,0 +1,6 @@
+/* An editorial, staggered layout lets both supporting couple portraits keep their natural framing. */
+.cinema-strip{grid-template-columns:.9fr 1.1fr;align-items:start;margin:30px 12% 0;transform:none}
+.cinema-strip .photo{height:auto;border:5px solid #2c2724}
+.cinema-strip .photo img{height:auto;aspect-ratio:auto;object-fit:contain;background:#2c2724}
+.cinema-strip .photo:nth-child(2){margin-top:48px}
+@media(max-width:700px){.cinema-strip{margin:16px 7% 0;gap:12px}.cinema-strip .photo{border-width:3px}.cinema-strip .photo:nth-child(2){margin-top:25px}}

@@ -1,0 +1,3 @@
+import { useRef, useState } from 'react'
+import { Music2, VolumeX } from 'lucide-react'
+export default function MusicPlayer() { const [muted, setMuted] = useState(true); const audio = useRef(null); const toggle = () => { const next = !muted; setMuted(next); if (!next) audio.current?.play().catch(() => {}); if (audio.current) audio.current.muted = next }; return <><audio ref={audio} autoPlay loop muted onCanPlay={e => { e.currentTarget.volume = .2 }} src="/audio/romantic-song.mp3" /><button className="music-button" onClick={toggle} aria-label="Toggle background music">{muted ? <VolumeX /> : <Music2 />}<span>{muted ? 'Sound off' : 'Now playing'}</span></button></> }
